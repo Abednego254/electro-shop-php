@@ -1,0 +1,6 @@
+# For Apache (XAMPP): point the site's DocumentRoot at this "public" folder.
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteRule ^api/ index.php [L,QSA]
+DirectoryIndex index.php
